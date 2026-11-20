@@ -1,5 +1,18 @@
 [
   {
+    "id": "paper2lean",
+    "title": "Paper2Lean: Agentic Autoformalization of Mathematical Research Papers at Scale",
+    "authors": ["Yifan Bai", "Yantao Li", "Jian Yu", "Jingwei Liang"],
+    "year": 2026,
+    "date": "2026-11-19",
+    "venue": "arXiv preprint",
+    "kind": "preprint",
+    "arxiv": "2611.26272",
+    "url": "https://arxiv.org/abs/2611.26272",
+    "pdf": "https://arxiv.org/pdf/2611.26272",
+    "code": "https://github.com/TTony2019/OptPaper"
+  },
+  {
     "id": "veriscale",
     "title": "VeriScale: Adversarial Test-Suite Scaling for Verifiable Code Generation",
     "authors": ["Yifan Bai", "Xiaoyang Liu", "Zihao Mou", "Guihong Wang", "Jian Yu", "Shuhan Xie", "Yantao Li", "Yangyu Zhang", "Jingwei Liang", "Tao Luo"],
