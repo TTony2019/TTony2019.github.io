@@ -39,8 +39,7 @@ function bibtex(paper) {
     year: paper.year,
   };
   if (paper.kind === 'journal') fields.journal = paper.venue;
-  if (paper.kind === 'conference') fields.booktitle = 'Proceedings of the 43rd International Conference on Machine Learning';
-  if (paper.kind === 'workshop') fields.booktitle = 'ICML 2026 Workshop on AI for Mathematics';
+  if (type === 'inproceedings') fields.booktitle = paper.booktitle ?? paper.venue;
   if (paper.pages) fields.pages = paper.pages;
   if (paper.doi) fields.doi = paper.doi;
   if (paper.arxiv) { fields.eprint = paper.arxiv; fields.archivePrefix = 'arXiv'; }
@@ -55,6 +54,7 @@ const renderedPublications = new Map(sortedPublications.map((paper) => {
   ids.add(paper.id);
   citations[paper.id] = { title: paper.title, bibtex: bibtex(paper) };
   const authors = paper.authors.map((author) => author === profile.name ? `<strong>${escape(author)}</strong>` : escape(author)).join(', ');
+  const venue = escape(paper.venue) + (paper.status ? ` · ${bilingual(paper.status)}` : '');
   const links = [
     `<a class="paper-link" ${external(paper.pdf || paper.url)}>${bilingual({ en: 'Paper', zh: '论文' })}${icon('arrow')}</a>`,
     paper.code ? `<a class="paper-link" ${external(paper.code)}>${icon('github')}${bilingual({ en: 'Code', zh: '代码' })}</a>` : '',
@@ -63,7 +63,7 @@ const renderedPublications = new Map(sortedPublications.map((paper) => {
   return [paper.id, `<article class="publication" id="paper-${escape(paper.id)}" data-kind="${escape(paper.kind)}">
         <div class="publication-year"><time datetime="${escape(paper.date)}">${paper.year}</time></div>
         <div class="publication-body">
-          <div class="publication-meta"><span class="venue-badge ${escape(paper.kind)}">${escape(paper.venue)}</span></div>
+          <div class="publication-meta"><span class="venue-badge ${escape(paper.kind)}">${venue}</span></div>
           <h4 class="publication-title"><a ${external(paper.url)}>${escape(paper.title)}</a></h4>
           <p class="publication-authors">${authors}</p>
           <div class="publication-links">${links}</div>
